@@ -122,6 +122,9 @@ a{color:inherit}
 .nav-links{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
 .nav-link{font-size:14px;color:var(--text-2);text-decoration:none;transition:color .15s var(--ease)}
 .nav-link:hover,.nav-link.active{color:var(--text)}
+.nav-link.nav-featured{color:var(--accent);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.nav-link.nav-featured::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.nav-link.nav-featured:hover{color:#f1c27a}
 .nav-cta{font-size:14px;font-weight:500;color:var(--text);border:1px solid var(--line-strong);padding:6px 16px;border-radius:8px;
   text-decoration:none;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
 .nav-link.nav-cta:hover{background:var(--raised)}
@@ -413,7 +416,7 @@ a{color:inherit}
     <a class="nav-link" href="#skills">Skills</a>
     <a class="nav-link" href="#education">Education</a>
     <a class="nav-link" href="#certifications">Certifications</a>
-    <a class="nav-link" href="case-studies/">Case studies</a>
+    <a class="nav-link nav-featured" href="case-studies/">Case studies</a>
     <a class="nav-link nav-cta" href="#contact">Contact</a>
   </div>
 </nav>
