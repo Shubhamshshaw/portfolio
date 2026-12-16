@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Case studies | Shubham Shaw</title>
+<meta name="description" content="Production case studies from Shubham Shaw, Senior Software Engineer: what failed, why it was hidden, and the design change that fixed it."/>
+<link rel="canonical" href="https://shubhamshaw.dev/case-studies/"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case-studies.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../">Shubham Shaw</a>
+  <nav><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+</header>
+<main>
+  <p class="eyebrow">Case studies</p>
+  <h1>Production problems, and the design changes that fixed them</h1>
+  <p class="lede">Short write-ups of real incidents from my work: the system, the failure nobody could see, the change that removed the cause, and what it taught me.</p>
+
+  <div class="cases">
+    <a class="case" href="db-session-watcher.html">
+      <p class="when">Optum · Reliability</p>
+      <h2>DB Session Watcher: a stack overflow that erased its own evidence</h2>
+      <p>A scheduled .NET service that clears stale database sessions kept crashing without a usable error. Recursive object mapping was the cause, and explicit single-level mapping was the fix.</p>
+      <span class="read">Read the case study &rarr;</span>
+    </a>
+  </div>
+</main>
+<footer><a href="../">Back to portfolio</a></footer>
+</body>
+</html>

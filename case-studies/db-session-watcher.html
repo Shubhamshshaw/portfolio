@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DB Session Watcher: a stack overflow that erased its own evidence | Shubham Shaw</title>
+<meta name="description" content="Case study: how recursive object mapping crashed a production .NET service that cleans up stale database sessions, and how explicit single-level mapping fixed it."/>
+<link rel="canonical" href="https://shubhamshaw.dev/case-studies/db-session-watcher.html"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case-studies.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../">Shubham Shaw</a>
+  <nav><a href="./">All case studies</a><a href="../#contact">Contact</a></nav>
+</header>
+<main>
+  <p class="eyebrow">Case study · Production reliability</p>
+  <h1>DB Session Watcher: a stack overflow that erased its own evidence</h1>
+  <p class="lede">A scheduled .NET service that protects database availability kept crashing without leaving a usable error. The cause was a mapping library walking an object graph that pointed back at itself.</p>
+  <div class="meta">
+    <span class="tag">.NET</span><span class="tag">Object mapping</span><span class="tag">Database operations</span><span class="tag">Optum</span>
+  </div>
+
+  <section>
+    <p class="num">01</p>
+    <h2>The system</h2>
+    <p><strong>DB Session Watcher</strong> is a .NET service that runs in production every five minutes. Each run finds stale sessions that are blocking other work in the database and terminates them, so one stuck session does not hold up the services that depend on that database.</p>
+    <p>A job like this sits on a critical path without being visible. Nobody watches it run, and everybody notices when it stops.</p>
+  </section>
+
+  <section>
+    <p class="num">02</p>
+    <h2>The hidden failure</h2>
+    <p>The service used an object mapper to convert data-layer entities into the objects it worked with. The mapper was set up to map tables recursively, following every relationship it found. Entity relationships are often bidirectional: a parent references its children and each child references the parent. Followed without a limit, that graph never ends.</p>
+    <p>The mapper looped through the circular references until the call stack ran out, and the process died with a stack overflow.</p>
+    <p>That is also why the failure was hard to see. In .NET a stack overflow cannot be caught. The runtime ends the process immediately, so <code>catch</code> blocks, <code>finally</code> blocks and the logging inside them never run. The error context was wiped out at the moment it mattered. A crash like this leaves no stack trace from the service and no message about which session or table was involved, only evidence that the process stopped.</p>
+    <p>Because the service runs on a five-minute schedule, a crashed run looked like a quiet gap before the next one.</p>
+  </section>
+
+  <section>
+    <p class="num">03</p>
+    <h2>The architectural intervention</h2>
+    <p>The obvious patch was to cap recursion depth or ignore the offending relationship. That treats the symptom, because the next relationship added to the model brings the loop back.</p>
+    <p>The fix targeted the cause: <strong>auto-mapping was deciding the shape of the data, and it should not have been.</strong> I replaced it with explicit, single-level mapping at the boundary:</p>
+    <ul>
+      <li>Each mapping copies only the session properties the watcher needs to make its decision.</li>
+      <li>The mapping stops at one level. It never follows a relationship into another table.</li>
+      <li>Adding a field is a deliberate code change that can be reviewed and tested, not a side effect of a model change elsewhere.</li>
+    </ul>
+<pre><span class="c">// Before: the mapper decides how deep to go</span>
+session = mapper.Map&lt;SessionModel&gt;(entity);   <span class="c">// follows relationships recursively</span>
+
+<span class="c">// After: the boundary decides, one level, named fields</span>
+session = new SessionModel
+{
+    <span class="c">// only the properties the watcher acts on</span>
+};</pre>
+    <p>The principle is that the boundary of a data object should be a decision someone made, not something inferred from the shape of the database.</p>
+  </section>
+
+  <section>
+    <p class="num">04</p>
+    <h2>Systemic impact</h2>
+    <ul>
+      <li><strong>The loop is gone.</strong> A bounded, single-level mapping cannot recurse, so this class of crash cannot happen at that boundary.</li>
+      <li><strong>Database availability is protected.</strong> The cleanup job runs reliably, so stale blocking sessions are cleared on schedule instead of piling up.</li>
+      <li><strong>Cascading failures are prevented.</strong> Services that depend on the database no longer inherit the risk of a stuck session that nothing cleans up.</li>
+    </ul>
+    <p>I am not quoting figures here. The result is a failure mode removed by design, not a metric that moved.</p>
+  </section>
+
+  <section>
+    <p class="num">05</p>
+    <h2>Key takeaway</h2>
+    <div class="takeaway">
+      <p>Fixing the bug is half the work. Isolate failure paths and enforce explicit boundaries so the next one cannot take the process down with it.</p>
+    </div>
+  </section>
+
+  <p class="note">Written from my own work at Optum. Details are kept general on purpose.</p>
+</main>
+<footer><a href="./">All case studies</a> · <a href="../">Back to portfolio</a></footer>
+</body>
+</html>
