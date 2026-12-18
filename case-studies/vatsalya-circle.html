@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Vatsalya Circle: a free family elder-care app, built and launched solo | Shubham Shaw</title>
-<meta name="description" content="Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL."/>
+<title>Vatsalya Circle: designing alerts that families can trust | Shubham Shaw</title>
+<meta name="description" content="Case study: the technical problems behind a family elder-care app, duplicate alerts from scheduled jobs, unreliable AI in scam-call guidance, and shared family data, and the designs that solved them."/>
 <link rel="canonical" href="https://shubhamshaw.dev/case-studies/vatsalya-circle.html"/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
 <meta name="author" content="Shubham Shaw"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Shubham Shaw"/>
 <meta property="og:url" content="https://shubhamshaw.dev/case-studies/vatsalya-circle.html"/>
-<meta property="og:title" content="Vatsalya Circle: a free family elder-care app, built and launched solo"/>
-<meta property="og:description" content="Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL."/>
+<meta property="og:title" content="Vatsalya Circle: designing alerts that families can trust"/>
+<meta property="og:description" content="Case study: the technical problems behind a family elder-care app, duplicate alerts from scheduled jobs, unreliable AI in scam-call guidance, and shared family data, and the designs that solved them."/>
 <meta property="og:image" content="https://shubhamshaw.dev/Shubham_Gemini_Generated_Image2_260x346.png"/>
 <meta property="article:published_time" content="2026-12-18"/>
 <meta property="article:modified_time" content="2026-12-18"/>
 <meta property="article:author" content="https://shubhamshaw.dev/"/>
 <meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Vatsalya Circle: a free family elder-care app, built and launched solo"/>
-<meta name="twitter:description" content="Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL."/>
+<meta name="twitter:title" content="Vatsalya Circle: designing alerts that families can trust"/>
+<meta name="twitter:description" content="Case study: the technical problems behind a family elder-care app, duplicate alerts from scheduled jobs, unreliable AI in scam-call guidance, and shared family data, and the designs that solved them."/>
 <link rel="alternate" type="text/plain" href="https://shubhamshaw.dev/llms.txt" title="llms.txt"/>
 <script type="application/ld+json">
 {
@@ -28,8 +28,8 @@
     {
       "@type": "TechArticle",
       "@id": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html#article",
-      "headline": "Vatsalya Circle: a free family elder-care app, built and launched solo",
-      "description": "Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL.",
+      "headline": "Vatsalya Circle: designing alerts that families can trust",
+      "description": "Case study: the technical problems behind a family elder-care app, duplicate alerts from scheduled jobs, unreliable AI in scam-call guidance, and shared family data, and the designs that solved them.",
       "url": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -54,7 +54,7 @@
         },
         {
           "@type": "Thing",
-          "name": "Elder care coordination"
+          "name": "Duplicate notification prevention"
         },
         {
           "@type": "Thing",
@@ -62,11 +62,15 @@
         },
         {
           "@type": "Thing",
-          "name": "Serverless on Google Cloud Run"
+          "name": "Hybrid rules and LLM design"
+        },
+        {
+          "@type": "Thing",
+          "name": "PostgreSQL row-level security"
         }
       ],
-      "keywords": "Vatsalya Circle, elder care app, React Native, Spring Boot, Java 21, Google Cloud Run, Supabase PostgreSQL, row-level security, Firebase, Gemini",
-      "articleSection": "Product and architecture"
+      "keywords": "duplicate notifications, row-level locks, Cloud Scheduler, Google Cloud Run, PostgreSQL row-level security, hybrid rules and LLM, Spring Boot, React Native, Vatsalya Circle",
+      "articleSection": "Technical problem and solution"
     },
     {
       "@type": "BreadcrumbList",
@@ -86,7 +90,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Vatsalya Circle: a free family elder-care app, built and launched solo",
+          "name": "Vatsalya Circle: designing alerts that families can trust",
           "item": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html"
         }
       ]
@@ -96,42 +100,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is Vatsalya Circle?",
+          "name": "How does Vatsalya Circle avoid sending duplicate alerts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vatsalya Circle is a free, ad-free Android app that helps families coordinate care for ageing parents. It offers turn-based check-in alarms, one-tap location-sharing SOS alerts and an AI-backed Safety Check for suspected scam or OTP calls."
+            "text": "Scheduled jobs on Google Cloud Run can overlap, and more than one worker could pick up the same missed check-in. The backend takes a row-level lock on the check-in, so only one worker claims it and the family is notified once."
           }
         },
         {
           "@type": "Question",
-          "name": "Who built Vatsalya Circle and when was it launched?",
+          "name": "Why does the Safety Check use rules and an LLM together?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "I built it as the founder and solo engineer in 2026. It launched on Google Play and Product Hunt on 20 November 2026, with availability in India, the US, the UK, Canada and Australia."
+            "text": "Guiding an elder through a suspected scam or OTP call is a high-stakes moment. Fixed rules keep the core guidance predictable, and the language model handles the open-ended conversation around it, so the guidance does not depend on the model alone."
           }
         },
         {
           "@type": "Question",
-          "name": "What technology does Vatsalya Circle use?",
+          "name": "How is family data kept private?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The mobile app uses React Native 0.87 with TypeScript, targets Android 16, and uses Firebase Phone Auth and FCM push notifications. The backend is a Spring Boot 3 API on Java 21 running on Google Cloud Run, with Supabase PostgreSQL for data."
+            "text": "Supabase PostgreSQL row-level security enforces access in the database itself, so a bug in the API layer cannot expose another family's data."
           }
         },
         {
           "@type": "Question",
-          "name": "How does the app avoid sending duplicate notifications?",
+          "name": "When does the app alert the wider family?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cloud Scheduler triggers the jobs and the backend uses row-level locks, so only one worker can claim a check-in at a time and the family is not alerted twice."
+            "text": "Only when a check-in for a medicine, meal or walk is missed. The app stays quiet while check-ins are completed, which keeps alerts meaningful."
           }
         },
         {
           "@type": "Question",
-          "name": "How does the Safety Check work?",
+          "name": "What stack does Vatsalya Circle run on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is a hybrid of fixed rules and a large language model. It guides an elder through a suspected scam or OTP call, so the guidance does not depend on the model alone."
+            "text": "A React Native 0.87 client in TypeScript for Android 16 with Firebase Phone Auth and FCM, a Spring Boot 3 API on Java 21 on Google Cloud Run, Cloud Scheduler, and Supabase PostgreSQL. It launched on Google Play and Product Hunt on 20 November 2026."
           }
         }
       ]
@@ -151,82 +155,74 @@
 <main>
 <article>
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Case studies</a><span aria-hidden="true">/</span><span>Vatsalya Circle</span></nav>
-  <p class="eyebrow">Case study · Product and architecture</p>
-  <h1>Vatsalya Circle: a free family elder-care app, built and launched solo</h1>
-  <p class="lede">An ad-free Android app that helps families coordinate care for ageing parents, designed, built and shipped by one engineer.</p>
+  <p class="eyebrow">Case study · Technical problem and solution</p>
+  <h1>Vatsalya Circle: designing alerts that families can trust</h1>
+  <p class="lede">A care app that alerts the family only when something is missed has to get three things right: never alert twice, never guide badly in an emergency, and never leak another family's data.</p>
   <p class="byline">By <a href="../#about" rel="author">Shubham Shaw</a>, Founder and solo engineer · Published <time datetime="2026-12-18">18 December 2026</time></p>
-  <div class="tldr"><p class="label">Short answer</p><p>Vatsalya Circle is a free, ad-free Android app for coordinating care of ageing parents. It launched on Google Play and Product Hunt on 20 November 2026. A React Native client talks to a Spring Boot API on Cloud Run and a Supabase PostgreSQL database, and the app alerts the wider family only when a check-in is missed.</p></div>
+  <div class="tldr"><p class="label">Short answer</p><p>In Vatsalya Circle, scheduled jobs could notify a family twice about the same missed check-in, so the backend claims each check-in with a row-level lock. The scam-call Safety Check pairs fixed rules with an LLM so its guidance stays predictable, and Postgres row-level security keeps each family's data isolated.</p></div>
   <div class="meta">
-    <span class="tag">React Native</span><span class="tag">Spring Boot 3</span><span class="tag">Java 21</span><span class="tag">Google Cloud Run</span><span class="tag">Supabase</span><span class="tag">Gemini</span>
+    <span class="tag">Row-level locks</span><span class="tag">Cloud Run</span><span class="tag">Hybrid rules + LLM</span><span class="tag">Row-level security</span><span class="tag">Spring Boot 3</span>
   </div>
 
   <section>
     <p class="num">01</p>
-    <h2>What is Vatsalya Circle, and who is it for?</h2>
-    <p><strong>Role and timeline:</strong> founder and solo engineer, 2026. The app launched on Google Play and Product Hunt on 20 November 2026 and is available in India, the US, the UK, Canada and Australia.</p>
-    <p>It is for families who live apart from their parents and want to stay involved without constant phone calls. Links: <a href="https://play.google.com/store/apps/details?id=com.vatsalyacircle.app" rel="noopener">Google Play</a> · <a href="https://vatsalyacircle.web.app/" rel="noopener">website</a>.</p>
+    <h2>What is the system, and what does it have to guarantee?</h2>
+    <p><a href="https://play.google.com/store/apps/details?id=com.vatsalyacircle.app" rel="noopener">Vatsalya Circle</a> is a free, ad-free Android app that helps families coordinate care for ageing parents. Elders complete turn-based check-ins for medicines, meals and walks, and the wider family is alerted only when a check-in is missed. It also has one-tap location-sharing SOS alerts and an AI-backed Safety Check for suspected scam or OTP calls.</p>
+    <p>A React Native client talks to a Spring Boot 3 API on Google Cloud Run, with Cloud Scheduler driving timed jobs and Supabase PostgreSQL as the database. It launched on Google Play and Product Hunt on 20 November 2026 in India, the US, the UK, Canada and Australia.</p>
+    <p>Because it only speaks up when something is wrong, its alerts must be rare, correct and private. That drives the three problems below.</p>
   </section>
 
   <section>
     <p class="num">02</p>
-    <h2>What problem does it solve?</h2>
-    <p>Looking after an ageing parent from a distance means asking the same questions every day: did they take their medicine, did they eat, did they go for a walk. The app turns that into a routine the whole family shares, and it keeps the family quiet until something actually needs their attention.</p>
-    <ul>
-      <li><strong>Turn-based check-in alarms</strong> for medicines, meals and walks. The wider family is alerted only when a check-in is missed.</li>
-      <li><strong>One-tap SOS alerts</strong> that share the elder's location with the family.</li>
-      <li><strong>AI-backed Safety Check</strong> that guides an elder through a suspected scam or OTP call.</li>
-      <li><strong>Gemini voice logging</strong> for health and activity tracking.</li>
-    </ul>
+    <h2>Problem 1: how do you stop a scheduled job from alerting the family twice?</h2>
+    <p><strong>The problem.</strong> Missed check-ins are found by scheduled jobs. A scheduler can fire a job more than once or let two runs overlap, and a scale-to-zero service can have more than one instance running at the same moment. If two workers both see the same missed check-in, the family gets the same alert twice. An alert app that repeats itself gets muted, and then the one real alert is missed.</p>
+    <p><strong>The solution.</strong> Each missed check-in is claimed with a row-level lock. Only the worker that holds the lock sends the notification, and any other worker skips the row. The guarantee lives in the database, so it holds no matter how many instances run or how often the scheduler fires.</p>
   </section>
 
   <section>
     <p class="num">03</p>
-    <h2>How is it built?</h2>
-    <ul>
-      <li><strong>Mobile:</strong> React Native 0.87 with TypeScript, targeting Android 16, with Firebase Phone Auth and FCM push notifications.</li>
-      <li><strong>Backend:</strong> a Spring Boot 3 API on Java 21, deployed to Google Cloud Run with scale-to-zero.</li>
-      <li><strong>Scheduling:</strong> Cloud Scheduler triggers the jobs, and row-level locks prevent duplicate notifications.</li>
-      <li><strong>Data:</strong> Supabase PostgreSQL with row-level security.</li>
-      <li><strong>AI:</strong> a hybrid Safety Check that combines rules with an LLM, plus Gemini for voice logging.</li>
-      <li><strong>Delivery:</strong> GitHub Actions CI/CD, and an SEO-structured content hub with 40 care guides.</li>
-    </ul>
+    <h2>Problem 2: how do you keep AI guidance safe during a scam call?</h2>
+    <p><strong>The problem.</strong> When an elder is on a suspected scam or OTP call, guidance has to be right and consistent. A language model alone can vary its answer or drift off the point at the worst moment.</p>
+    <p><strong>The solution.</strong> The Safety Check is hybrid. Fixed rules cover the guidance that must never vary, and the LLM handles the open-ended conversation around it. The model never has the only word.</p>
   </section>
 
   <section>
     <p class="num">04</p>
-    <h2>Which design decisions mattered most?</h2>
-    <ul>
-      <li><strong>Row-level locks on scheduled work.</strong> A scheduler can fire more than once or overlap with itself. Locking the row means only one worker claims a check-in, so a family never gets the same alert twice. An alert app that cries wolf gets muted.</li>
-      <li><strong>Rules plus an LLM for the Safety Check.</strong> Fixed rules keep the guidance predictable for a high-stakes moment, and the model handles the open-ended conversation around it.</li>
-      <li><strong>Row-level security in the database.</strong> Family data is protected where it is stored, not only in the API.</li>
-      <li><strong>Scale-to-zero hosting.</strong> A solo, free app should not pay for idle servers.</li>
-    </ul>
+    <h2>Problem 3: how do you keep each family's data isolated?</h2>
+    <p><strong>The problem.</strong> The app stores sensitive information about people's parents, including health routines and location. A single missing check in the API layer could expose it.</p>
+    <p><strong>The solution.</strong> Supabase PostgreSQL row-level security enforces access in the database itself, so protection does not depend on every API endpoint remembering to filter correctly.</p>
   </section>
 
   <section>
     <p class="num">05</p>
-    <h2>What is the key takeaway?</h2>
+    <h2>What did these designs change?</h2>
+    <ul>
+      <li><strong>Alerts are claimed once.</strong> A missed check-in is handled by a single worker, so duplicates are prevented by design.</li>
+      <li><strong>Emergency guidance is bounded.</strong> The Safety Check follows fixed rules, and the model supports it.</li>
+      <li><strong>Privacy is enforced at the data layer.</strong> Access rules sit next to the data, not only in application code.</li>
+    </ul>
+    <p>I am not quoting usage figures here. These are guarantees built into the design, not metrics that moved.</p>
     <div class="takeaway">
-      <p>Design for the quiet path. A care app earns trust by saying nothing when all is well and being exactly right when it speaks.</p>
+      <p>Put each guarantee where it cannot be bypassed: uniqueness in the database lock, safety in the rules, privacy in the data layer.</p>
     </div>
   </section>
 
   <section class="faq">
     <p class="num">06</p>
     <h2>Frequently asked questions</h2>
-    <h3>What is Vatsalya Circle?</h3>
-    <p>Vatsalya Circle is a free, ad-free Android app that helps families coordinate care for ageing parents. It offers turn-based check-in alarms, one-tap location-sharing SOS alerts and an AI-backed Safety Check for suspected scam or OTP calls.</p>
-    <h3>Who built Vatsalya Circle and when was it launched?</h3>
-    <p>I built it as the founder and solo engineer in 2026. It launched on Google Play and Product Hunt on 20 November 2026, with availability in India, the US, the UK, Canada and Australia.</p>
-    <h3>What technology does Vatsalya Circle use?</h3>
-    <p>The mobile app uses React Native 0.87 with TypeScript, targets Android 16, and uses Firebase Phone Auth and FCM push notifications. The backend is a Spring Boot 3 API on Java 21 running on Google Cloud Run, with Supabase PostgreSQL for data.</p>
-    <h3>How does the app avoid sending duplicate notifications?</h3>
-    <p>Cloud Scheduler triggers the jobs and the backend uses row-level locks, so only one worker can claim a check-in at a time and the family is not alerted twice.</p>
-    <h3>How does the Safety Check work?</h3>
-    <p>It is a hybrid of fixed rules and a large language model. It guides an elder through a suspected scam or OTP call, so the guidance does not depend on the model alone.</p>
+    <h3>How does Vatsalya Circle avoid sending duplicate alerts?</h3>
+    <p>Scheduled jobs on Google Cloud Run can overlap, and more than one worker could pick up the same missed check-in. The backend takes a row-level lock on the check-in, so only one worker claims it and the family is notified once.</p>
+    <h3>Why does the Safety Check use rules and an LLM together?</h3>
+    <p>Guiding an elder through a suspected scam or OTP call is a high-stakes moment. Fixed rules keep the core guidance predictable, and the language model handles the open-ended conversation around it, so the guidance does not depend on the model alone.</p>
+    <h3>How is family data kept private?</h3>
+    <p>Supabase PostgreSQL row-level security enforces access in the database itself, so a bug in the API layer cannot expose another family's data.</p>
+    <h3>When does the app alert the wider family?</h3>
+    <p>Only when a check-in for a medicine, meal or walk is missed. The app stays quiet while check-ins are completed, which keeps alerts meaningful.</p>
+    <h3>What stack does Vatsalya Circle run on?</h3>
+    <p>A React Native 0.87 client in TypeScript for Android 16 with Firebase Phone Auth and FCM, a Spring Boot 3 API on Java 21 on Google Cloud Run, Cloud Scheduler, and Supabase PostgreSQL. It launched on Google Play and Product Hunt on 20 November 2026.</p>
   </section>
 
-  <p class="note">Details are limited to what is public. Figures such as downloads or usage are not quoted here.</p>
+  <p class="note">Details are limited to what is public. Written by the app's solo engineer.</p>
 </article>
 </main>
 <footer><a href="./">All case studies</a> · <a href="../">Back to portfolio</a></footer>
