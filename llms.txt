@@ -13,6 +13,10 @@
 - [Blog](https://shubhamshaw.dev/blog/): Personal writing on career and starting in software engineering.
 - [From a B.Com degree to senior software engineer, and how I would start today](https://shubhamshaw.dev/blog/commerce-to-senior-engineer.html): From a low-percentage B.Com and a BPO job to a senior engineering role without a computer degree, and how I would start today as a fresher.
 
+## Press
+
+- [Press kit](https://shubhamshaw.dev/press/): Key facts, founder bio, links and contact for Vatsalya Circle.
+
 ## About
 
 - [Portfolio](https://shubhamshaw.dev/): Experience, projects, skills, education and contact.
