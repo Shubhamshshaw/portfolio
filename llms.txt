@@ -5,6 +5,7 @@
 ## Case studies
 
 - [Case studies](https://shubhamshaw.dev/case-studies/): Production incidents, why they stayed hidden, and the design changes that fixed them.
+- [From a B.Com degree to senior software engineer, and how I would start today](https://shubhamshaw.dev/case-studies/commerce-to-senior-engineer.html): From a low-percentage B.Com and a BPO job to a senior engineering role without a computer degree, and how I would start today as a fresher.
 - [Vatsalya Circle: designing alerts that families can trust](https://shubhamshaw.dev/case-studies/vatsalya-circle.html): Row-level locks prevent duplicate alerts from scheduled jobs, a rules-plus-LLM Safety Check keeps scam-call guidance predictable, and row-level security isolates family data.
 - [A scheduled .NET job and the stack overflow that erased its own evidence](https://shubhamshaw.dev/case-studies/scheduled-job-stack-overflow.html): Recursive object mapping crashed a production .NET service with an uncatchable stack overflow; explicit single-level mapping fixed the root cause.
 
