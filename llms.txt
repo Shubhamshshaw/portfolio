@@ -1,0 +1,12 @@
+# Shubham Shaw
+
+> Senior Software Engineer in Bengaluru with 7+ years of experience in .NET Core, Angular, Azure and microservices. Founder of Vatsalya Circle, a family elder-care app.
+
+## Case studies
+
+- [Case studies](https://shubhamshaw.dev/case-studies/): Production incidents, why they stayed hidden, and the design changes that fixed them.
+- [DB Session Watcher: a stack overflow that erased its own evidence](https://shubhamshaw.dev/case-studies/db-session-watcher.html): Recursive object mapping crashed a production .NET service with an uncatchable stack overflow; explicit single-level mapping fixed the root cause.
+
+## About
+
+- [Portfolio](https://shubhamshaw.dev/): Experience, projects, skills, education and contact.
