@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vatsalya Circle: a free family elder-care app, built and launched solo | Shubham Shaw</title>
+<meta name="description" content="Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL."/>
+<link rel="canonical" href="https://shubhamshaw.dev/case-studies/vatsalya-circle.html"/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+<meta name="author" content="Shubham Shaw"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Shubham Shaw"/>
+<meta property="og:url" content="https://shubhamshaw.dev/case-studies/vatsalya-circle.html"/>
+<meta property="og:title" content="Vatsalya Circle: a free family elder-care app, built and launched solo"/>
+<meta property="og:description" content="Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL."/>
+<meta property="og:image" content="https://shubhamshaw.dev/Shubham_Gemini_Generated_Image2_260x346.png"/>
+<meta property="article:published_time" content="2026-12-18"/>
+<meta property="article:modified_time" content="2026-12-18"/>
+<meta property="article:author" content="https://shubhamshaw.dev/"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Vatsalya Circle: a free family elder-care app, built and launched solo"/>
+<meta name="twitter:description" content="Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL."/>
+<link rel="alternate" type="text/plain" href="https://shubhamshaw.dev/llms.txt" title="llms.txt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html#article",
+      "headline": "Vatsalya Circle: a free family elder-care app, built and launched solo",
+      "description": "Case study: how I designed, built and launched Vatsalya Circle, an ad-free Android app for coordinating care of ageing parents, with a React Native client, a Spring Boot API on Cloud Run and Supabase PostgreSQL.",
+      "url": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html"
+      },
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://shubhamshaw.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://shubhamshaw.dev/#person"
+      },
+      "image": "https://shubhamshaw.dev/Shubham_Gemini_Generated_Image2_260x346.png",
+      "isPartOf": {
+        "@id": "https://shubhamshaw.dev/case-studies/#collection"
+      },
+      "about": [
+        {
+          "@id": "https://vatsalyacircle.web.app/#app"
+        },
+        {
+          "@type": "Thing",
+          "name": "Elder care coordination"
+        },
+        {
+          "@type": "Thing",
+          "name": "Row-level locking"
+        },
+        {
+          "@type": "Thing",
+          "name": "Serverless on Google Cloud Run"
+        }
+      ],
+      "keywords": "Vatsalya Circle, elder care app, React Native, Spring Boot, Java 21, Google Cloud Run, Supabase PostgreSQL, row-level security, Firebase, Gemini",
+      "articleSection": "Product and architecture"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Shubham Shaw",
+          "item": "https://shubhamshaw.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://shubhamshaw.dev/case-studies/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vatsalya Circle: a free family elder-care app, built and launched solo",
+          "item": "https://shubhamshaw.dev/case-studies/vatsalya-circle.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Vatsalya Circle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vatsalya Circle is a free, ad-free Android app that helps families coordinate care for ageing parents. It offers turn-based check-in alarms, one-tap location-sharing SOS alerts and an AI-backed Safety Check for suspected scam or OTP calls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who built Vatsalya Circle and when was it launched?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I built it as the founder and solo engineer in 2026. It launched on Google Play and Product Hunt on 20 November 2026, with availability in India, the US, the UK, Canada and Australia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What technology does Vatsalya Circle use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mobile app uses React Native 0.87 with TypeScript, targets Android 16, and uses Firebase Phone Auth and FCM push notifications. The backend is a Spring Boot 3 API on Java 21 running on Google Cloud Run, with Supabase PostgreSQL for data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the app avoid sending duplicate notifications?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloud Scheduler triggers the jobs and the backend uses row-level locks, so only one worker can claim a check-in at a time and the family is not alerted twice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Safety Check work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a hybrid of fixed rules and a large language model. It guides an elder through a suspected scam or OTP call, so the guidance does not depend on the model alone."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case-studies.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../">Shubham Shaw</a>
+  <nav><a href="./">All case studies</a><a href="../#contact">Contact</a></nav>
+</header>
+<main>
+<article>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Case studies</a><span aria-hidden="true">/</span><span>Vatsalya Circle</span></nav>
+  <p class="eyebrow">Case study · Product and architecture</p>
+  <h1>Vatsalya Circle: a free family elder-care app, built and launched solo</h1>
+  <p class="lede">An ad-free Android app that helps families coordinate care for ageing parents, designed, built and shipped by one engineer.</p>
+  <p class="byline">By <a href="../#about" rel="author">Shubham Shaw</a>, Founder and solo engineer · Published <time datetime="2026-12-18">18 December 2026</time></p>
+  <div class="tldr"><p class="label">Short answer</p><p>Vatsalya Circle is a free, ad-free Android app for coordinating care of ageing parents. It launched on Google Play and Product Hunt on 20 November 2026. A React Native client talks to a Spring Boot API on Cloud Run and a Supabase PostgreSQL database, and the app alerts the wider family only when a check-in is missed.</p></div>
+  <div class="meta">
+    <span class="tag">React Native</span><span class="tag">Spring Boot 3</span><span class="tag">Java 21</span><span class="tag">Google Cloud Run</span><span class="tag">Supabase</span><span class="tag">Gemini</span>
+  </div>
+
+  <section>
+    <p class="num">01</p>
+    <h2>What is Vatsalya Circle, and who is it for?</h2>
+    <p><strong>Role and timeline:</strong> founder and solo engineer, 2026. The app launched on Google Play and Product Hunt on 20 November 2026 and is available in India, the US, the UK, Canada and Australia.</p>
+    <p>It is for families who live apart from their parents and want to stay involved without constant phone calls. Links: <a href="https://play.google.com/store/apps/details?id=com.vatsalyacircle.app" rel="noopener">Google Play</a> · <a href="https://vatsalyacircle.web.app/" rel="noopener">website</a>.</p>
+  </section>
+
+  <section>
+    <p class="num">02</p>
+    <h2>What problem does it solve?</h2>
+    <p>Looking after an ageing parent from a distance means asking the same questions every day: did they take their medicine, did they eat, did they go for a walk. The app turns that into a routine the whole family shares, and it keeps the family quiet until something actually needs their attention.</p>
+    <ul>
+      <li><strong>Turn-based check-in alarms</strong> for medicines, meals and walks. The wider family is alerted only when a check-in is missed.</li>
+      <li><strong>One-tap SOS alerts</strong> that share the elder's location with the family.</li>
+      <li><strong>AI-backed Safety Check</strong> that guides an elder through a suspected scam or OTP call.</li>
+      <li><strong>Gemini voice logging</strong> for health and activity tracking.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="num">03</p>
+    <h2>How is it built?</h2>
+    <ul>
+      <li><strong>Mobile:</strong> React Native 0.87 with TypeScript, targeting Android 16, with Firebase Phone Auth and FCM push notifications.</li>
+      <li><strong>Backend:</strong> a Spring Boot 3 API on Java 21, deployed to Google Cloud Run with scale-to-zero.</li>
+      <li><strong>Scheduling:</strong> Cloud Scheduler triggers the jobs, and row-level locks prevent duplicate notifications.</li>
+      <li><strong>Data:</strong> Supabase PostgreSQL with row-level security.</li>
+      <li><strong>AI:</strong> a hybrid Safety Check that combines rules with an LLM, plus Gemini for voice logging.</li>
+      <li><strong>Delivery:</strong> GitHub Actions CI/CD, and an SEO-structured content hub with 40 care guides.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="num">04</p>
+    <h2>Which design decisions mattered most?</h2>
+    <ul>
+      <li><strong>Row-level locks on scheduled work.</strong> A scheduler can fire more than once or overlap with itself. Locking the row means only one worker claims a check-in, so a family never gets the same alert twice. An alert app that cries wolf gets muted.</li>
+      <li><strong>Rules plus an LLM for the Safety Check.</strong> Fixed rules keep the guidance predictable for a high-stakes moment, and the model handles the open-ended conversation around it.</li>
+      <li><strong>Row-level security in the database.</strong> Family data is protected where it is stored, not only in the API.</li>
+      <li><strong>Scale-to-zero hosting.</strong> A solo, free app should not pay for idle servers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="num">05</p>
+    <h2>What is the key takeaway?</h2>
+    <div class="takeaway">
+      <p>Design for the quiet path. A care app earns trust by saying nothing when all is well and being exactly right when it speaks.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <p class="num">06</p>
+    <h2>Frequently asked questions</h2>
+    <h3>What is Vatsalya Circle?</h3>
+    <p>Vatsalya Circle is a free, ad-free Android app that helps families coordinate care for ageing parents. It offers turn-based check-in alarms, one-tap location-sharing SOS alerts and an AI-backed Safety Check for suspected scam or OTP calls.</p>
+    <h3>Who built Vatsalya Circle and when was it launched?</h3>
+    <p>I built it as the founder and solo engineer in 2026. It launched on Google Play and Product Hunt on 20 November 2026, with availability in India, the US, the UK, Canada and Australia.</p>
+    <h3>What technology does Vatsalya Circle use?</h3>
+    <p>The mobile app uses React Native 0.87 with TypeScript, targets Android 16, and uses Firebase Phone Auth and FCM push notifications. The backend is a Spring Boot 3 API on Java 21 running on Google Cloud Run, with Supabase PostgreSQL for data.</p>
+    <h3>How does the app avoid sending duplicate notifications?</h3>
+    <p>Cloud Scheduler triggers the jobs and the backend uses row-level locks, so only one worker can claim a check-in at a time and the family is not alerted twice.</p>
+    <h3>How does the Safety Check work?</h3>
+    <p>It is a hybrid of fixed rules and a large language model. It guides an elder through a suspected scam or OTP call, so the guidance does not depend on the model alone.</p>
+  </section>
+
+  <p class="note">Details are limited to what is public. Figures such as downloads or usage are not quoted here.</p>
+</article>
+</main>
+<footer><a href="./">All case studies</a> · <a href="../">Back to portfolio</a></footer>
+</body>
+</html>
