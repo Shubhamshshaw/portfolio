@@ -155,7 +155,7 @@
   <p class="byline">By <a href="../#about" rel="author">Shubham Shaw</a>, Senior Software Engineer · Published <time datetime="2026-12-17">17 December 2026</time> · Updated <time datetime="2026-12-18">18 December 2026</time></p>
   <div class="tldr"><p class="label">Short answer</p><p>A production .NET service that cleans up stale database sessions kept crashing because its object mapper recursed through circular entity references until the stack overflowed. A stack overflow cannot be caught in .NET, so the error context was lost. Replacing auto-mapping with explicit, single-level mapping removed the loop at its cause.</p></div>
   <div class="meta">
-    <span class="tag">.NET</span><span class="tag">Object mapping</span><span class="tag">Database operations</span><span class="tag">Optum</span>
+    <span class="tag">.NET</span><span class="tag">Object mapping</span><span class="tag">Database operations</span><span class="tag">Production</span>
   </div>
 
   <section>
@@ -229,7 +229,7 @@ session = new SessionModel
     <p>A depth limit treats the symptom. The mapper would still decide the shape of the data, and the next relationship added to the model could bring the problem back. Explicit boundaries remove the cause.</p>
   </section>
 
-  <p class="note">Written from my own work at Optum. Details are kept general on purpose.</p>
+  <p class="note">Written from my own production experience. Details are kept general on purpose.</p>
 </article>
 </main>
 <footer><a href="./">All case studies</a> · <a href="../">Back to portfolio</a></footer>
