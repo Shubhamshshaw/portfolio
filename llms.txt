@@ -5,6 +5,7 @@
 ## Case studies
 
 - [Case studies](https://shubhamshaw.dev/case-studies/): Production incidents, why they stayed hidden, and the design changes that fixed them.
+- [Vatsalya Circle: designing alerts that families can trust](https://shubhamshaw.dev/case-studies/vatsalya-circle.html): Row-level locks prevent duplicate alerts from scheduled jobs, a rules-plus-LLM Safety Check keeps scam-call guidance predictable, and row-level security isolates family data.
 - [DB Session Watcher: a stack overflow that erased its own evidence](https://shubhamshaw.dev/case-studies/db-session-watcher.html): Recursive object mapping crashed a production .NET service with an uncatchable stack overflow; explicit single-level mapping fixed the root cause.
 
 ## About
