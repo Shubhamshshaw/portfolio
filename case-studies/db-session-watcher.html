@@ -4,7 +4,138 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>DB Session Watcher: a stack overflow that erased its own evidence | Shubham Shaw</title>
-<meta name="description" content="Case study: how recursive object mapping crashed a production .NET service that cleans up stale database sessions, and how explicit single-level mapping fixed it."/>
+<meta name="description" content="Case study: recursive object mapping caused circular reference loops that crashed a production .NET service with a stack overflow and erased the error context. Explicit single-level mapping fixed it."/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+<meta name="author" content="Shubham Shaw"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Shubham Shaw"/>
+<meta property="og:url" content="https://shubhamshaw.dev/case-studies/db-session-watcher.html"/>
+<meta property="og:title" content="DB Session Watcher: a stack overflow that erased its own evidence"/>
+<meta property="og:description" content="Case study: recursive object mapping caused circular reference loops that crashed a production .NET service with a stack overflow and erased the error context. Explicit single-level mapping fixed it."/>
+<meta property="og:image" content="https://shubhamshaw.dev/Shubham_Gemini_Generated_Image2_260x346.png"/>
+<meta property="article:published_time" content="2026-12-17"/>
+<meta property="article:modified_time" content="2026-12-18"/>
+<meta property="article:author" content="https://shubhamshaw.dev/"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="DB Session Watcher: a stack overflow that erased its own evidence"/>
+<meta name="twitter:description" content="Case study: recursive object mapping caused circular reference loops that crashed a production .NET service with a stack overflow and erased the error context. Explicit single-level mapping fixed it."/>
+<link rel="alternate" type="text/plain" href="https://shubhamshaw.dev/llms.txt" title="llms.txt"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://shubhamshaw.dev/case-studies/db-session-watcher.html#article",
+      "headline": "DB Session Watcher: a stack overflow that erased its own evidence",
+      "description": "Case study: recursive object mapping caused circular reference loops that crashed a production .NET service with a stack overflow and erased the error context. Explicit single-level mapping fixed it.",
+      "url": "https://shubhamshaw.dev/case-studies/db-session-watcher.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://shubhamshaw.dev/case-studies/db-session-watcher.html"
+      },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://shubhamshaw.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://shubhamshaw.dev/#person"
+      },
+      "image": "https://shubhamshaw.dev/Shubham_Gemini_Generated_Image2_260x346.png",
+      "isPartOf": {
+        "@id": "https://shubhamshaw.dev/case-studies/#collection"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Circular reference in object mapping"
+        },
+        {
+          "@type": "Thing",
+          "name": "StackOverflowException in .NET"
+        },
+        {
+          "@type": "Thing",
+          "name": "Database session management"
+        }
+      ],
+      "keywords": ".NET, object mapping, circular reference, StackOverflowException, database sessions, production reliability, explicit mapping",
+      "proficiencyLevel": "Expert",
+      "articleSection": "Production reliability"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Shubham Shaw",
+          "item": "https://shubhamshaw.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://shubhamshaw.dev/case-studies/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DB Session Watcher: a stack overflow that erased its own evidence",
+          "item": "https://shubhamshaw.dev/case-studies/db-session-watcher.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is DB Session Watcher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DB Session Watcher is a .NET service that runs every five minutes in production. It finds stale database sessions that are blocking other work and terminates them, so a stuck session does not hold up the services that depend on the database."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did the service crash without a useful error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Its object mapper followed entity relationships recursively and looped through circular references until the call stack ran out. A stack overflow in .NET cannot be caught, so the process ended immediately and the logging in catch and finally blocks never ran."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't a StackOverflowException be caught in .NET?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The runtime terminates the process as soon as the stack is exhausted, so no exception handler gets the chance to run. That is why the error context was lost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How was the problem fixed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto-mapping was replaced with explicit, single-level mapping. Each mapping copies only the session properties the watcher needs and never follows a relationship into another table, so recursion cannot occur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not just limit the recursion depth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A depth limit treats the symptom. The mapper would still decide the shape of the data, and the next relationship added to the model could bring the problem back. Explicit boundaries remove the cause."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="canonical" href="https://shubhamshaw.dev/case-studies/db-session-watcher.html"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -16,23 +147,27 @@
   <nav><a href="./">All case studies</a><a href="../#contact">Contact</a></nav>
 </header>
 <main>
+<article>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Case studies</a><span aria-hidden="true">/</span><span>DB Session Watcher</span></nav>
   <p class="eyebrow">Case study · Production reliability</p>
   <h1>DB Session Watcher: a stack overflow that erased its own evidence</h1>
   <p class="lede">A scheduled .NET service that protects database availability kept crashing without leaving a usable error. The cause was a mapping library walking an object graph that pointed back at itself.</p>
+  <p class="byline">By <a href="../#about" rel="author">Shubham Shaw</a>, Senior Software Engineer · Published <time datetime="2026-12-17">17 December 2026</time> · Updated <time datetime="2026-12-18">18 December 2026</time></p>
+  <div class="tldr"><p class="label">Short answer</p><p>A production .NET service that cleans up stale database sessions kept crashing because its object mapper recursed through circular entity references until the stack overflowed. A stack overflow cannot be caught in .NET, so the error context was lost. Replacing auto-mapping with explicit, single-level mapping removed the loop at its cause.</p></div>
   <div class="meta">
     <span class="tag">.NET</span><span class="tag">Object mapping</span><span class="tag">Database operations</span><span class="tag">Optum</span>
   </div>
 
   <section>
     <p class="num">01</p>
-    <h2>The system</h2>
+    <h2>What is DB Session Watcher, and how does it run in production?</h2>
     <p><strong>DB Session Watcher</strong> is a .NET service that runs in production every five minutes. Each run finds stale sessions that are blocking other work in the database and terminates them, so one stuck session does not hold up the services that depend on that database.</p>
     <p>A job like this sits on a critical path without being visible. Nobody watches it run, and everybody notices when it stops.</p>
   </section>
 
   <section>
     <p class="num">02</p>
-    <h2>The hidden failure</h2>
+    <h2>Why did the service crash without leaving a usable error?</h2>
     <p>The service used an object mapper to convert data-layer entities into the objects it worked with. The mapper was set up to map tables recursively, following every relationship it found. Entity relationships are often bidirectional: a parent references its children and each child references the parent. Followed without a limit, that graph never ends.</p>
     <p>The mapper looped through the circular references until the call stack ran out, and the process died with a stack overflow.</p>
     <p>That is also why the failure was hard to see. In .NET a stack overflow cannot be caught. The runtime ends the process immediately, so <code>catch</code> blocks, <code>finally</code> blocks and the logging inside them never run. The error context was wiped out at the moment it mattered. A crash like this leaves no stack trace from the service and no message about which session or table was involved, only evidence that the process stopped.</p>
@@ -41,7 +176,7 @@
 
   <section>
     <p class="num">03</p>
-    <h2>The architectural intervention</h2>
+    <h2>How did explicit mapping fix the root cause?</h2>
     <p>The obvious patch was to cap recursion depth or ignore the offending relationship. That treats the symptom, because the next relationship added to the model brings the loop back.</p>
     <p>The fix targeted the cause: <strong>auto-mapping was deciding the shape of the data, and it should not have been.</strong> I replaced it with explicit, single-level mapping at the boundary:</p>
     <ul>
@@ -62,7 +197,7 @@ session = new SessionModel
 
   <section>
     <p class="num">04</p>
-    <h2>Systemic impact</h2>
+    <h2>What changed for database availability?</h2>
     <ul>
       <li><strong>The loop is gone.</strong> A bounded, single-level mapping cannot recurse, so this class of crash cannot happen at that boundary.</li>
       <li><strong>Database availability is protected.</strong> The cleanup job runs reliably, so stale blocking sessions are cleared on schedule instead of piling up.</li>
@@ -73,13 +208,29 @@ session = new SessionModel
 
   <section>
     <p class="num">05</p>
-    <h2>Key takeaway</h2>
+    <h2>What is the key takeaway for senior engineers?</h2>
     <div class="takeaway">
       <p>Fixing the bug is half the work. Isolate failure paths and enforce explicit boundaries so the next one cannot take the process down with it.</p>
     </div>
   </section>
 
+  <section class="faq">
+    <p class="num">06</p>
+    <h2>Frequently asked questions</h2>
+    <h3>What is DB Session Watcher?</h3>
+    <p>DB Session Watcher is a .NET service that runs every five minutes in production. It finds stale database sessions that are blocking other work and terminates them, so a stuck session does not hold up the services that depend on the database.</p>
+    <h3>Why did the service crash without a useful error?</h3>
+    <p>Its object mapper followed entity relationships recursively and looped through circular references until the call stack ran out. A stack overflow in .NET cannot be caught, so the process ended immediately and the logging in catch and finally blocks never ran.</p>
+    <h3>Why can't a StackOverflowException be caught in .NET?</h3>
+    <p>The runtime terminates the process as soon as the stack is exhausted, so no exception handler gets the chance to run. That is why the error context was lost.</p>
+    <h3>How was the problem fixed?</h3>
+    <p>Auto-mapping was replaced with explicit, single-level mapping. Each mapping copies only the session properties the watcher needs and never follows a relationship into another table, so recursion cannot occur.</p>
+    <h3>Why not just limit the recursion depth?</h3>
+    <p>A depth limit treats the symptom. The mapper would still decide the shape of the data, and the next relationship added to the model could bring the problem back. Explicit boundaries remove the cause.</p>
+  </section>
+
   <p class="note">Written from my own work at Optum. Details are kept general on purpose.</p>
+</article>
 </main>
 <footer><a href="./">All case studies</a> · <a href="../">Back to portfolio</a></footer>
 </body>
