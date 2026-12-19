@@ -57,7 +57,10 @@ Assets        →  AI-generated avatar (Gemini Image)
 ```
 portfolio/
 ├── index.html                        # Single-file portfolio (all CSS + JS inline)
-├── Shubham_Gemini_Generated_Image2.png   # Avatar / OG image
+├── shubham-shaw.jpg                  # Portrait (About section)
+├── shubham-shaw-avatar.jpg           # Round avatar
+├── shubham-shaw-og.jpg               # Social share image
+├── favicon.png
 └── ShubhamShaw_Resume.pdf            # Downloadable resume
 ```
 
