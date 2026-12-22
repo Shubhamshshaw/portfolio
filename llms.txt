@@ -1,6 +1,6 @@
 # Shubham Shaw
 
-> Senior Software Engineer in Bengaluru with 7+ years of experience in .NET Core, Angular, Azure and microservices. Founder of Vatsalya Circle, a family elder-care app.
+> Senior Software Engineer in Bengaluru with 7+ years of experience in .NET Core, Angular, Azure and microservices. Founder of Vatsalya Circle, a family elder-care app. Moved into software from a B.Com and a BPO job with no computer degree.
 
 ## Case studies
 
@@ -11,7 +11,7 @@
 ## Blog
 
 - [Blog](https://shubhamshaw.dev/blog/): Personal writing on career and starting in software engineering.
-- [From a B.Com degree to senior software engineer, and how I would start today](https://shubhamshaw.dev/blog/commerce-to-senior-engineer.html): From a low-percentage B.Com and a BPO job to a senior engineering role without a computer degree, and how I would start today as a fresher.
+- [From a B.Com degree to senior software engineer, and how I would start today](https://shubhamshaw.dev/blog/commerce-to-senior-engineer.html): A real example of a commerce (B.Com) graduate with no computer degree becoming a senior software engineer in India: year-by-year timeline, what I studied, why I chose .NET, and how I would start today as a fresher.
 
 ## Press
 
