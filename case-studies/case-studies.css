@@ -78,3 +78,13 @@ footer a:hover{color:var(--accent)}
 .timeline th,.timeline td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
 .timeline th{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--text-3,#8a91a3)}
 .timeline td:first-child{white-space:nowrap;color:var(--accent);font-family:var(--mono);font-size:14px;width:1%}
+
+.elsewhere{margin-top:56px}
+.elsewhere h2{font-size:20px;font-weight:500;margin-bottom:16px}
+.elsewhere ul{list-style:none;padding:0;margin:0}
+.elsewhere li{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.elsewhere li span{display:block;margin-top:2px;font-family:var(--mono);font-size:13px;color:var(--text-3,#8a91a3)}
+.elsewhere li{padding-left:0;max-width:none}
+.elsewhere li::before{display:none}
+.elsewhere a{color:var(--text);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.elsewhere a:hover{color:var(--accent)}

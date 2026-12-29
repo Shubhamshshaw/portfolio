@@ -14,6 +14,12 @@
 - [From a B.Com degree to senior software engineer, and how I would start today](https://shubhamshaw.dev/blog/commerce-to-senior-engineer.html): A real example of a commerce (B.Com) graduate with no computer degree becoming a senior software engineer in India: year-by-year timeline, what I studied, why I chose .NET, and how I would start today as a fresher.
 - [5 software engineers from non-tech backgrounds, and what each one teaches](https://shubhamshaw.dev/blog/software-engineers-from-non-tech-backgrounds.html): Examples of software engineers without a computer science degree: Margaret Hamilton (mathematics), David Heinemeier Hansson (business school), Larry Wall (chemistry, music, languages), Stewart Butterfield (philosophy) and Shubham Shaw (B.Com and a BPO job to senior software engineer in India), with sources.
 
+## Writing elsewhere
+
+- [A .NET stack overflow can't be caught: how one erased its own evidence](https://dev.to/shubhamshaw/a-net-stack-overflow-cant-be-caught-how-one-erased-its-own-evidence-2io8): DEV Community version of the case study.
+- [From a B.Com degree and a BPO job to senior engineer, with no CS degree](https://dev.to/shubhamshaw/from-a-bcom-degree-and-a-bpo-job-to-senior-engineer-with-no-cs-degree-1a9p): DEV Community version of the career story.
+- [I let an AI agent apply to jobs overnight](https://dev.to/shubhamshaw/i-let-an-ai-agent-apply-to-jobs-overnight-what-it-couldnt-fix-was-how-i-explain-things-1fij): Using AI in a job search, and what it taught me about explaining my work.
+
 ## Press
 
 - [Press kit](https://shubhamshaw.dev/press/): Key facts, founder bio, links and contact for Vatsalya Circle.
